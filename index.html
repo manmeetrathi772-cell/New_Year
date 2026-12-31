@@ -14,9 +14,9 @@
 body {
     margin: 0;
     min-height: 100vh;
-    color: #fff5df;
-    font-family: Arial, sans-serif;
     text-align: center;
+    color: white;
+    font-family: Arial, sans-serif;
     background: radial-gradient(
         ellipse at bottom,
         #38250e,
@@ -57,16 +57,10 @@ canvas {
     z-index: 2;
 }
 
-.subtitle {
-    font-size: 11px;
-    letter-spacing: 4px;
-    color: #e5ce91;
-}
-
 h1 {
     font-family: Georgia, serif;
-    font-size: clamp(35px, 8vw, 75px);
     color: #ffe4a0;
+    font-size: clamp(35px, 8vw, 75px);
     margin: 10px 0;
     text-shadow: 0 0 25px #b8860b55;
 }
@@ -90,6 +84,12 @@ h1 {
     animation: shine 7s linear infinite;
 }
 
+.subtitle {
+    color: #e5ce91;
+    letter-spacing: 4px;
+    font-size: 11px;
+}
+
 .card {
     width: 100%;
     max-width: 450px;
@@ -110,6 +110,13 @@ h1 {
     font-weight: normal;
 }
 
+label {
+    display: block;
+    color: #d3c7ac;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
 input {
     width: 100%;
     padding: 16px;
@@ -127,7 +134,7 @@ input:focus {
     box-shadow: 0 0 15px #ffd70055;
 }
 
-button, .sheet-button {
+button, .admin-button {
     display: inline-block;
     padding: 15px 24px;
     margin: 8px 0;
@@ -168,9 +175,8 @@ button:disabled {
 .name {
     font-family: Georgia, serif;
     font-style: italic;
-    font-size: clamp(30px, 8vw, 65px);
     color: #fff0a0;
-    text-shadow: 0 0 20px #d4af3755;
+    font-size: clamp(30px, 8vw, 65px);
     overflow-wrap: anywhere;
     max-width: 100%;
     animation: glow 2s infinite alternate;
@@ -185,23 +191,17 @@ button:disabled {
 }
 
 .signature {
+    color: #e8ca8b;
     font-family: cursive;
     font-style: italic;
     font-size: 26px;
-    color: #e8ca8b;
     margin-top: 25px;
 }
 
 .footer {
-    color: #a89973;
     font-size: 11px;
+    color: #a89973;
     margin-top: 25px;
-}
-
-.notice {
-    color: #d3c7ac;
-    font-size: 12px;
-    line-height: 1.6;
 }
 
 .status {
@@ -212,10 +212,10 @@ button:disabled {
 
 .admin-link {
     position: fixed;
-    right: 25px;
     top: 24px;
-    color: #d5b778;
+    right: 25px;
     font-size: 12px;
+    color: #d5b778;
     text-decoration: none;
     z-index: 3;
 }
@@ -227,10 +227,10 @@ a {
 .gold-line {
     width: 150px;
     height: 1px;
+    margin: 20px auto;
     background: linear-gradient(
         90deg, transparent, #d4af37, transparent
     );
-    margin: 20px auto;
 }
 
 @keyframes shine {
@@ -259,7 +259,7 @@ a {
     }
 }
 
-@media (max-width: 480px) {
+@media(max-width:480px) {
     .card {
         padding: 22px 18px;
     }
@@ -270,7 +270,7 @@ a {
     }
 }
 
-@media (prefers-reduced-motion: reduce) {
+@media(prefers-reduced-motion:reduce) {
     * {
         animation: none !important;
         transition: none !important;
@@ -290,7 +290,7 @@ a {
 </a>
 
 
-<!-- FIRST SCREEN -->
+<!-- WELCOME SCREEN -->
 
 <section class="screen" id="welcome">
 
@@ -308,46 +308,31 @@ a {
 
         <h2>A Special New Year Wish</h2>
 
-        <p>Enter your name to open your surprise.</p>
-
         <form id="nameForm">
+
+            <label for="visitorName">
+                Optional name (saved with date and time for Manmeet.K)
+            </label>
 
             <input
                 type="text"
                 id="visitorName"
                 placeholder="Enter Your Name"
-                aria-label="Your name or nickname"
                 maxlength="80"
                 autocomplete="given-name"
             >
 
-            <p class="notice">
-                Your name, date and time will be saved
-                in Manmeet.K's private Google Sheet
-                if you choose to save.
-            </p>
-
             <button class="full" id="saveBtn" type="submit">
-                Save Name & Continue ➜
+                Continue ➜
             </button>
 
-            <button
-                class="full outline"
-                id="skipBtn"
-                type="button"
-            >
-                Continue Without Saving
-            </button>
-
-            <p id="visitorStatus" class="status" role="status"></p>
+            <p class="status" id="visitorStatus" role="status"></p>
 
         </form>
 
     </div>
 
-    <div class="signature">
-        Manmeet.K
-    </div>
+    <div class="signature">Manmeet.K</div>
 
     <div class="footer">
         CREATED WITH LOVE ♡
@@ -356,7 +341,7 @@ a {
 </section>
 
 
-<!-- SECOND SCREEN -->
+<!-- CELEBRATION SCREEN -->
 
 <section class="screen hidden" id="celebration">
 
@@ -370,9 +355,9 @@ a {
 
     <div class="gold-line"></div>
 
-    <div id="displayName" class="name" tabindex="-1"></div>
+    <div class="name" id="displayName" tabindex="-1"></div>
 
-    <p id="saveOutcome" class="status hidden" role="status"></p>
+    <p class="status hidden" id="saveOutcome" role="status"></p>
 
     <div class="message">
 
@@ -381,8 +366,9 @@ a {
 
         <br><br>
 
-        May every dream come true, every moment become
-        special, and every day bring a new reason to smile.
+        May every dream come true, every moment
+        become special, and every day bring
+        a new reason to smile.
 
         <br><br>
 
@@ -393,13 +379,9 @@ a {
 
     <div class="gold-line"></div>
 
-    <p class="subtitle">
-        WITH LOVE & BEST WISHES
-    </p>
+    <p class="subtitle">WITH LOVE & BEST WISHES</p>
 
-    <div class="signature">
-        Manmeet.K
-    </div>
+    <div class="signature">Manmeet.K</div>
 
     <br>
 
@@ -421,7 +403,7 @@ a {
 </section>
 
 
-<!-- ADMIN PANEL -->
+<!-- ADMIN ROUTE -->
 
 <section class="screen hidden" id="admin">
 
@@ -429,25 +411,11 @@ a {
 
     <div class="card">
 
-        <h2>Visitor Records</h2>
-
-        <p class="notice">
-            Sign in to your Google account and open
-            the New Year Visitors spreadsheet.
-        </p>
-
-        <a
-            class="sheet-button"
-            href="https://sheets.google.com/"
-            target="_blank"
-            rel="noopener noreferrer"
-        >
-            Open Google Sheets
+        <a class="admin-button" id="secureAdminLink">
+            Open Admin Login
         </a>
 
-        <br><br>
-
-        <a href="./">Back to Website</a>
+        <p><a href="./">Back to Website</a></p>
 
     </div>
 
@@ -455,8 +423,6 @@ a {
 
 
 <script>
-
-// GOOGLE APPS SCRIPT CONNECTION
 
 const SCRIPT_URL =
 "https://script.google.com/macros/s/AKfycbxLj8bH80ih7Wu0VVK3yuR3U18h3W-F2KWwR6b8hAi2WF_4oz8L9i851d-7m21N63CTEQ/exec";
@@ -470,7 +436,7 @@ const isAdmin = new URLSearchParams(
 let saving = false;
 
 
-// OPEN PERSONALIZED NEW YEAR WISH
+// NEXT PAGE
 
 function nextPage(name, status = "") {
 
@@ -498,7 +464,7 @@ function nextPage(name, status = "") {
 }
 
 
-// SAVE VISITOR DATA ONLINE
+// SAVE VISITOR DATA
 
 $("nameForm").addEventListener("submit", async e => {
 
@@ -508,10 +474,15 @@ $("nameForm").addEventListener("submit", async e => {
 
     const name = $("visitorName").value.trim();
 
-    if (!name || name.length > 80) {
+    if (!name) {
+        nextPage("");
+        return;
+    }
+
+    if (name.length > 80) {
 
         $("visitorStatus").textContent =
-            "Please enter a valid name.";
+            "Please enter a shorter name.";
 
         return;
 
@@ -529,11 +500,10 @@ $("nameForm").addEventListener("submit", async e => {
     saving = true;
 
     $("saveBtn").disabled = true;
-    $("skipBtn").disabled = true;
+
     $("visitorName").disabled = true;
 
-    $("visitorStatus").textContent =
-        "Saving your name...";
+    $("visitorStatus").textContent = "Please wait...";
 
     const controller = new AbortController();
 
@@ -543,7 +513,7 @@ $("nameForm").addEventListener("submit", async e => {
 
     try {
 
-        const result = await fetch(SCRIPT_URL, {
+        const response = await fetch(SCRIPT_URL, {
 
             method: "POST",
 
@@ -562,11 +532,11 @@ $("nameForm").addEventListener("submit", async e => {
 
         });
 
-        if (!result.ok) {
+        if (!response.ok) {
             throw new Error("Response unavailable");
         }
 
-        const data = await result.json();
+        const data = await response.json();
 
         if (data.success === true) {
 
@@ -575,7 +545,7 @@ $("nameForm").addEventListener("submit", async e => {
         } else if (data.success === false) {
 
             $("visitorStatus").textContent =
-                "Could not save your name. Please try again.";
+                "Unable to save. Please try again.";
 
         } else {
 
@@ -587,7 +557,7 @@ $("nameForm").addEventListener("submit", async e => {
 
         nextPage(
             name,
-            "Your submission was attempted, but saving could not be confirmed."
+            "Submission receipt could not be confirmed."
         );
 
     } finally {
@@ -597,7 +567,7 @@ $("nameForm").addEventListener("submit", async e => {
         saving = false;
 
         $("saveBtn").disabled = false;
-        $("skipBtn").disabled = false;
+
         $("visitorName").disabled = false;
 
     }
@@ -605,20 +575,7 @@ $("nameForm").addEventListener("submit", async e => {
 });
 
 
-// CONTINUE WITHOUT SAVING
-
-$("skipBtn").addEventListener("click", () => {
-
-    if (!saving) {
-
-        nextPage($("visitorName").value.trim());
-
-    }
-
-});
-
-
-// ADMIN ROUTE
+// OPEN ADMIN PANEL
 
 if (isAdmin) {
 
@@ -628,10 +585,16 @@ if (isAdmin) {
 
     $("adminLink").classList.add("hidden");
 
+    const adminURL = SCRIPT_URL + "?admin=1";
+
+    $("secureAdminLink").href = adminURL;
+
+    location.replace(adminURL);
+
 }
 
 
-// PREMIUM FIREWORKS
+// FIREWORKS
 
 const canvas = $("fireworks");
 
@@ -642,19 +605,21 @@ const reducedMotion = matchMedia(
 ).matches;
 
 let stars = [];
+
 let particles = [];
+
 let rocket = null;
+
 let side = false;
+
 let lastTime = 0;
 
 const colors = [
-
     "#FFD700",
     "#FFF0C4",
     "#FFFFFF",
     "#A9D7FF",
     "#E8C77A"
-
 ];
 
 
@@ -726,7 +691,9 @@ function animate(time = 0) {
 
     lastTime = time;
 
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.clearRect(
+        0, 0, canvas.width, canvas.height
+    );
 
 
     // GOLDEN STARS
@@ -743,11 +710,8 @@ function animate(time = 0) {
         ctx.beginPath();
 
         ctx.arc(
-            star.x,
-            star.y,
-            star.r,
-            0,
-            Math.PI * 2
+            star.x, star.y, star.r,
+            0, Math.PI * 2
         );
 
         ctx.fill();
@@ -774,7 +738,6 @@ function animate(time = 0) {
         ctx.lineTo(rocket.x, rocket.y);
 
         ctx.stroke();
-
 
         if (rocket.y <= rocket.target) {
 
@@ -809,7 +772,7 @@ function animate(time = 0) {
     }
 
 
-    // FIREWORK EXPLOSION
+    // FIREWORK PARTICLES
 
     particles = particles.filter(p => {
 
@@ -876,9 +839,6 @@ function animate(time = 0) {
 resize();
 
 window.addEventListener("resize", resize);
-
-
-// FIREWORKS EVERY 2.5 SECONDS
 
 if (!isAdmin && !reducedMotion) {
 
