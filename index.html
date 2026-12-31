@@ -7,8 +7,6 @@
 <title>Happy New Year 2027 | Manmeet.K</title>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap');
-
 * {
     box-sizing: border-box;
 }
@@ -17,34 +15,33 @@ body {
     margin: 0;
     min-height: 100vh;
     color: #fff5df;
-    font-family: 'Poppins', sans-serif;
+    font-family: Arial, sans-serif;
+    text-align: center;
     background: radial-gradient(
         ellipse at bottom,
         #38250e,
         #100c08 45%,
         #030303 85%
     );
-    text-align: center;
 }
 
 canvas {
     position: fixed;
     inset: 0;
     pointer-events: none;
-    z-index: 0;
 }
 
 .screen {
     position: relative;
-    z-index: 2;
+    z-index: 1;
     min-height: 100vh;
     min-height: 100svh;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 45px 20px;
-    animation: appear 1.3s ease;
+    padding: 55px 20px 30px;
+    animation: fadeIn 1.2s ease;
 }
 
 .hidden {
@@ -53,35 +50,33 @@ canvas {
 
 .frame {
     position: fixed;
-    inset: 12px;
-    border: 1px solid #b9944677;
+    inset: 10px;
+    border: 1px solid #b9944666;
     border-radius: 18px;
     pointer-events: none;
-    z-index: 3;
+    z-index: 2;
 }
 
-.eyebrow {
-    font-size: 10px;
+.subtitle {
+    font-size: 11px;
     letter-spacing: 4px;
-    color: #d5b778;
-    margin: 15px 0;
+    color: #e5ce91;
 }
 
 h1 {
-    font-family: 'Cinzel', Georgia, serif;
-    font-size: clamp(30px, 7vw, 58px);
-    font-weight: 400;
-    color: #f8dfa1;
-    margin: 8px 0;
+    font-family: Georgia, serif;
+    font-size: clamp(35px, 8vw, 75px);
+    color: #ffe4a0;
+    margin: 10px 0;
+    text-shadow: 0 0 25px #b8860b55;
 }
 
 .year {
-    font-family: 'Cinzel', Georgia, serif;
-    font-size: clamp(95px, 24vw, 180px);
-    font-weight: 700;
-    line-height: 1.2;
+    font-family: Georgia, serif;
+    font-size: clamp(90px, 24vw, 180px);
+    font-weight: bold;
     background: linear-gradient(
-        120deg,
+        125deg,
         #a57a29,
         #fff3c4,
         #d5a83c,
@@ -89,100 +84,75 @@ h1 {
         #a57a29
     );
     background-size: 250% 100%;
-    -webkit-background-clip: text;
     background-clip: text;
+    -webkit-background-clip: text;
     color: transparent;
     animation: shine 7s linear infinite;
 }
 
-.divider {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    color: #d6b466;
-    margin: 18px auto;
-}
-
-.divider::before,
-.divider::after {
-    content: '';
-    width: 65px;
-    height: 1px;
-    background: linear-gradient(
-        90deg, transparent, #b99a50
-    );
-}
-
-.divider::after {
-    transform: rotate(180deg);
-}
-
 .card {
     width: 100%;
-    max-width: 420px;
+    max-width: 450px;
     padding: 30px 24px;
-    margin: 15px 0;
-    background: linear-gradient(
-        145deg, #211a12e8, #0a0908ed
-    );
+    margin: 20px 0;
     border: 1px solid #b99750;
-    border-radius: 22px;
+    border-radius: 24px;
+    background: linear-gradient(
+        145deg, #241c12ee, #0b0a09ee
+    );
     box-shadow: 0 15px 60px #0008;
     backdrop-filter: blur(10px);
 }
 
 .card h2 {
-    font-family: 'Cinzel', Georgia, serif;
-    color: #f4d89a;
-    font-size: 21px;
-    font-weight: 400;
-}
-
-.card p {
-    color: #c9bda5;
-    font-size: 13px;
-    line-height: 1.8;
+    font-family: Georgia, serif;
+    color: #ffe4a0;
+    font-weight: normal;
 }
 
 input {
     width: 100%;
     padding: 16px;
-    margin: 10px 0;
-    border: 1px solid #9c8148;
-    border-radius: 10px;
-    background: #ffffff06;
-    color: #fff5df;
-    font-family: inherit;
-    font-size: 16px;
+    margin: 12px 0;
+    background: #171717;
+    border: 1px solid #b99750;
+    border-radius: 12px;
+    color: white;
+    font-size: 17px;
     text-align: center;
     outline: none;
 }
 
 input:focus {
-    border-color: #f8dfa1;
-    box-shadow: 0 0 15px #d5b77833;
+    box-shadow: 0 0 15px #ffd70055;
 }
 
-button {
-    padding: 14px 24px;
+button, .sheet-button {
+    display: inline-block;
+    padding: 15px 24px;
     margin: 8px 0;
-    border: none;
-    border-radius: 10px;
     background: linear-gradient(
-        135deg, #fff0b7, #d6b466, #b58a34
+        135deg, #fff0a0, #d4a017
     );
-    color: #21170a;
-    font-family: inherit;
-    font-size: 13px;
-    font-weight: 600;
+    border: none;
+    border-radius: 12px;
+    color: #171005;
+    font-size: 14px;
+    font-weight: bold;
     cursor: pointer;
-    transition: transform .3s, box-shadow .3s;
+    text-decoration: none;
+    transition: 0.3s;
 }
 
 button:hover {
     transform: translateY(-2px);
-    box-shadow: 0 5px 25px #d6b46633;
+    box-shadow: 0 5px 20px #ffd70022;
+}
+
+button:disabled {
+    opacity: 0.55;
+    cursor: wait;
+    transform: none;
 }
 
 .full {
@@ -192,120 +162,111 @@ button:hover {
 .outline {
     background: transparent;
     border: 1px solid #b99750;
-    color: #e5c98e;
-}
-
-.greeting {
-    width: 100%;
-    max-width: 580px;
-    padding: 15px 18px;
-    animation: appear 2s ease;
+    color: #ffe6ac;
 }
 
 .name {
-    font-family: 'Great Vibes', Georgia, cursive;
-    font-size: clamp(45px, 10vw, 85px);
-    color: #ffe6ac;
-    line-height: 1.3;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: clamp(30px, 8vw, 65px);
+    color: #fff0a0;
+    text-shadow: 0 0 20px #d4af3755;
     overflow-wrap: anywhere;
-    text-shadow: 0 0 20px #cda75b44;
+    max-width: 100%;
+    animation: glow 2s infinite alternate;
 }
 
 .message {
-    font-size: 15px;
-    font-weight: 300;
-    line-height: 2;
-    color: #e3d7c1;
-}
-
-.quote {
+    max-width: 550px;
     font-family: Georgia, serif;
     font-size: 19px;
-    font-style: italic;
-    line-height: 1.7;
-    color: #e8ca8b;
+    color: #fff4d0;
+    line-height: 1.9;
 }
 
 .signature {
-    font-family: 'Great Vibes', cursive;
-    font-size: 42px;
+    font-family: cursive;
+    font-style: italic;
+    font-size: 26px;
     color: #e8ca8b;
-    margin-top: 8px;
+    margin-top: 25px;
 }
 
 .footer {
-    font-size: 9px;
-    letter-spacing: 2px;
-    color: #9d8a66;
+    color: #a89973;
+    font-size: 11px;
     margin-top: 25px;
+}
+
+.notice {
+    color: #d3c7ac;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.status {
+    color: #ffe5aa;
+    font-size: 13px;
+    overflow-wrap: anywhere;
 }
 
 .admin-link {
     position: fixed;
-    top: 25px;
-    right: 28px;
-    color: #b69a64;
-    font-size: 11px;
-    text-decoration: none;
-    z-index: 5;
-}
-
-.dashboard {
-    max-width: 850px;
-}
-
-.table-wrap {
-    overflow-x: auto;
-}
-
-table {
-    width: 100%;
-    border-collapse: collapse;
-}
-
-th, td {
-    padding: 12px 8px;
-    border-bottom: 1px solid #ffffff15;
+    right: 25px;
+    top: 24px;
+    color: #d5b778;
     font-size: 12px;
-    overflow-wrap: anywhere;
-}
-
-th {
-    color: #e8ca8b;
-}
-
-.delete {
-    background: #852c2c;
-    color: white;
-}
-
-#error {
-    color: #ff8585;
+    text-decoration: none;
+    z-index: 3;
 }
 
 a {
-    color: #d6b466;
+    color: #e8ca8b;
+}
+
+.gold-line {
+    width: 150px;
+    height: 1px;
+    background: linear-gradient(
+        90deg, transparent, #d4af37, transparent
+    );
+    margin: 20px auto;
 }
 
 @keyframes shine {
-    from {
-        background-position: 0% 50%;
-    }
-
     to {
         background-position: 250% 50%;
     }
 }
 
-@keyframes appear {
+@keyframes fadeIn {
     from {
         opacity: 0;
-        transform: translateY(18px);
+        transform: translateY(15px);
     }
-
     to {
         opacity: 1;
         transform: translateY(0);
+    }
+}
+
+@keyframes glow {
+    from {
+        text-shadow: 0 0 10px #ffd70033;
+    }
+    to {
+        text-shadow: 0 0 25px #ffd70088;
+    }
+}
+
+@media (max-width: 480px) {
+    .card {
+        padding: 22px 18px;
+    }
+
+    .message {
+        font-size: 17px;
+        line-height: 1.7;
     }
 }
 
@@ -320,59 +281,76 @@ a {
 
 <body>
 
-<canvas id="sky"></canvas>
+<canvas id="fireworks" aria-hidden="true"></canvas>
 
 <div class="frame"></div>
 
-<a href="?admin" class="admin-link">Admin</a>
+<a href="?admin" class="admin-link" id="adminLink">
+    Admin
+</a>
 
 
 <!-- FIRST SCREEN -->
 
 <section class="screen" id="welcome">
 
-    <div class="eyebrow">
-        A NEW CHAPTER AWAITS
-    </div>
+    <p class="subtitle">
+        A SPECIAL SURPRISE FOR YOU
+    </p>
 
     <h1>Welcome to</h1>
 
     <div class="year">2027</div>
 
-    <div class="divider">✦</div>
+    <div class="gold-line"></div>
 
     <div class="card">
 
-        <h2>A Little Surprise</h2>
+        <h2>A Special New Year Wish</h2>
 
-        <p>
-            A beautiful new beginning deserves
-            a special wish, just for you.
-        </p>
+        <p>Enter your name to open your surprise.</p>
 
         <form id="nameForm">
 
             <input
-                id="visitorName"
                 type="text"
-                placeholder="Enter Your Beautiful Name"
+                id="visitorName"
+                placeholder="Enter Your Name"
+                aria-label="Your name or nickname"
                 maxlength="80"
                 autocomplete="given-name"
-                required
             >
 
-            <button class="full" type="submit">
-                Save Name & Open Your Surprise ✦
+            <p class="notice">
+                Your name, date and time will be saved
+                in Manmeet.K's private Google Sheet
+                if you choose to save.
+            </p>
+
+            <button class="full" id="saveBtn" type="submit">
+                Save Name & Continue ➜
             </button>
+
+            <button
+                class="full outline"
+                id="skipBtn"
+                type="button"
+            >
+                Continue Without Saving
+            </button>
+
+            <p id="visitorStatus" class="status" role="status"></p>
 
         </form>
 
     </div>
 
-    <div class="signature">Manmeet.K</div>
+    <div class="signature">
+        Manmeet.K
+    </div>
 
     <div class="footer">
-        A LITTLE GIFT MADE WITH LOVE
+        CREATED WITH LOVE ♡
     </div>
 
 </section>
@@ -382,70 +360,62 @@ a {
 
 <section class="screen hidden" id="celebration">
 
-    <div class="eyebrow">
-        HERE'S TO BEAUTIFUL BEGINNINGS
-    </div>
+    <p class="subtitle">
+        A BEAUTIFUL NEW BEGINNING
+    </p>
 
     <h1>Happy New Year</h1>
 
     <div class="year">2027</div>
 
-    <div class="divider">✦</div>
+    <div class="gold-line"></div>
 
-    <div class="greeting">
+    <div id="displayName" class="name" tabindex="-1"></div>
 
-        <div class="eyebrow">
-            ESPECIALLY FOR
-        </div>
+    <p id="saveOutcome" class="status hidden" role="status"></p>
 
-        <div class="name" id="displayName"></div>
+    <div class="message">
 
-        <p class="quote">
-            "A new year is a blank page.
-            Make it a beautiful story."
-        </p>
+        May this New Year bring you endless happiness,
+        success, good health and beautiful memories.
 
-        <p class="message">
+        <br><br>
 
-            May 2027 bring you countless smiles,
-            unforgettable memories, endless happiness
-            and the courage to follow your dreams.
+        May every dream come true, every moment become
+        special, and every day bring a new reason to smile.
 
-            <br><br>
+        <br><br>
 
-            May every day be filled with love,
-            every moment with joy, and every step
-            lead you closer to success.
-
-            <br><br>
-
-            Wishing you a beautiful, peaceful
-            and unforgettable New Year. ♡
-
-        </p>
-
-        <div class="divider">✦</div>
-
-        <div class="eyebrow">
-            WITH LOVE & BEST WISHES
-        </div>
-
-        <div class="signature">
-            Manmeet.K
-        </div>
+        Wishing you a beautiful, peaceful and
+        unforgettable 2027! ❤️
 
     </div>
+
+    <div class="gold-line"></div>
+
+    <p class="subtitle">
+        WITH LOVE & BEST WISHES
+    </p>
+
+    <div class="signature">
+        Manmeet.K
+    </div>
+
+    <br>
 
     <button onclick="celebrateAgain()">
         ✨ Celebrate Again
     </button>
 
-    <button class="outline" onclick="goHome()">
+    <button
+        class="outline"
+        onclick="location.href=location.pathname"
+    >
         Back to Home
     </button>
 
     <div class="footer">
-        © 2027 • CREATED BY MANMEET.K
+        © 2027 | CREATED BY MANMEET.K
     </div>
 
 </section>
@@ -455,99 +425,29 @@ a {
 
 <section class="screen hidden" id="admin">
 
-    <div class="eyebrow">
-        MANAGEMENT PORTAL
-    </div>
-
     <h1>Admin Panel</h1>
 
-    <div class="divider">✦</div>
-
-    <div class="card" id="loginBox">
-
-        <h2>Administrator Login</h2>
-
-        <form id="loginForm">
-
-            <input
-                id="username"
-                placeholder="Username"
-                autocomplete="username"
-                required
-            >
-
-            <input
-                id="password"
-                type="password"
-                placeholder="Password"
-                autocomplete="current-password"
-                required
-            >
-
-            <button class="full" type="submit">
-                Login
-            </button>
-
-        </form>
-
-        <p id="error"></p>
-
-        <p>Local demo login only.</p>
-
-        <a href="index.html">
-            Back to Website
-        </a>
-
-    </div>
-
-
-    <!-- ADMIN DASHBOARD -->
-
-    <div class="card dashboard hidden" id="dashboard">
+    <div class="card">
 
         <h2>Visitor Records</h2>
 
-        <h3>
-            Total Records:
-            <span id="total">0</span>
-        </h3>
+        <p class="notice">
+            Sign in to your Google account and open
+            the New Year Visitors spreadsheet.
+        </p>
 
-        <div class="table-wrap">
+        <a
+            class="sheet-button"
+            href="https://sheets.google.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+        >
+            Open Google Sheets
+        </a>
 
-            <table>
+        <br><br>
 
-                <thead>
-                    <tr>
-                        <th>No.</th>
-                        <th>Name</th>
-                        <th>Date</th>
-                        <th>Time</th>
-                    </tr>
-                </thead>
-
-                <tbody id="visitorTable"></tbody>
-
-            </table>
-
-        </div>
-
-        <br>
-
-        <button onclick="loadVisitors()">
-            Refresh
-        </button>
-
-        <button onclick="downloadCSV()">
-            Download Records
-        </button>
-
-        <button class="delete" onclick="deleteRecords()">
-            Delete All
-        </button>
-
-        <button onclick="location.href='?admin'">
-            Logout
-        </button>
+        <a href="./">Back to Website</a>
 
     </div>
 
@@ -556,106 +456,169 @@ a {
 
 <script>
 
+// GOOGLE APPS SCRIPT CONNECTION
+
+const SCRIPT_URL =
+"https://script.google.com/macros/s/AKfycbxLj8bH80ih7Wu0VVK3yuR3U18h3W-F2KWwR6b8hAi2WF_4oz8L9i851d-7m21N63CTEQ/exec";
+
 const $ = id => document.getElementById(id);
 
-const storageKey = "newYearVisitors";
+const isAdmin = new URLSearchParams(
+    location.search
+).has("admin");
+
+let saving = false;
 
 
-// GET VISITOR RECORDS
+// OPEN PERSONALIZED NEW YEAR WISH
 
-function getVisitors() {
+function nextPage(name, status = "") {
 
-    try {
+    $("displayName").textContent =
+        name ? "Dear " + name + " ♡" : "Dear Friend ♡";
 
-        const records = JSON.parse(
-            localStorage.getItem(storageKey) || "[]"
-        );
+    $("saveOutcome").textContent = status;
 
-        return Array.isArray(records) ? records : [];
-
-    } catch {
-
-        return [];
-
-    }
-
-}
-
-
-// SAVE NAME AND OPEN NEXT SCREEN
-
-$("nameForm").addEventListener("submit", e => {
-
-    e.preventDefault();
-
-    const name = $("visitorName").value.trim();
-
-    if (!name) {
-
-        alert("Please enter your name.");
-
-        return;
-
-    }
-
-    const now = new Date();
-
-    const records = getVisitors();
-
-    records.push({
-
-        name: name,
-
-        date: now.toLocaleDateString("en-GB", {
-            timeZone: "Asia/Karachi"
-        }),
-
-        time: now.toLocaleTimeString("en-US", {
-            timeZone: "Asia/Karachi"
-        })
-
-    });
-
-    try {
-
-        localStorage.setItem(
-            storageKey,
-            JSON.stringify(records)
-        );
-
-    } catch {
-
-        alert("Name could not be saved locally.");
-
-    }
-
-    $("displayName").textContent = name;
+    $("saveOutcome").classList.toggle(
+        "hidden", !status
+    );
 
     $("welcome").classList.add("hidden");
 
     $("celebration").classList.remove("hidden");
 
+    $("displayName").focus({
+        preventScroll: true
+    });
+
     window.scrollTo(0, 0);
 
     celebrateAgain();
 
-});
-
-
-// BACK TO HOME
-
-function goHome() {
-
-    location.href = location.pathname;
-
 }
 
 
-// ADMIN ROUTE
+// SAVE VISITOR DATA ONLINE
 
-const isAdmin = new URLSearchParams(
-    location.search
-).has("admin");
+$("nameForm").addEventListener("submit", async e => {
+
+    e.preventDefault();
+
+    if (saving) return;
+
+    const name = $("visitorName").value.trim();
+
+    if (!name || name.length > 80) {
+
+        $("visitorStatus").textContent =
+            "Please enter a valid name.";
+
+        return;
+
+    }
+
+    if (!navigator.onLine) {
+
+        $("visitorStatus").textContent =
+            "Please connect to the internet.";
+
+        return;
+
+    }
+
+    saving = true;
+
+    $("saveBtn").disabled = true;
+    $("skipBtn").disabled = true;
+    $("visitorName").disabled = true;
+
+    $("visitorStatus").textContent =
+        "Saving your name...";
+
+    const controller = new AbortController();
+
+    const timeout = setTimeout(
+        () => controller.abort(), 20000
+    );
+
+    try {
+
+        const result = await fetch(SCRIPT_URL, {
+
+            method: "POST",
+
+            body: new URLSearchParams({
+                name: name,
+                consent: "yes"
+            }),
+
+            mode: "cors",
+
+            credentials: "omit",
+
+            redirect: "follow",
+
+            signal: controller.signal
+
+        });
+
+        if (!result.ok) {
+            throw new Error("Response unavailable");
+        }
+
+        const data = await result.json();
+
+        if (data.success === true) {
+
+            nextPage(name);
+
+        } else if (data.success === false) {
+
+            $("visitorStatus").textContent =
+                "Could not save your name. Please try again.";
+
+        } else {
+
+            throw new Error("Unexpected response");
+
+        }
+
+    } catch (error) {
+
+        nextPage(
+            name,
+            "Your submission was attempted, but saving could not be confirmed."
+        );
+
+    } finally {
+
+        clearTimeout(timeout);
+
+        saving = false;
+
+        $("saveBtn").disabled = false;
+        $("skipBtn").disabled = false;
+        $("visitorName").disabled = false;
+
+    }
+
+});
+
+
+// CONTINUE WITHOUT SAVING
+
+$("skipBtn").addEventListener("click", () => {
+
+    if (!saving) {
+
+        nextPage($("visitorName").value.trim());
+
+    }
+
+});
+
+
+// ADMIN ROUTE
 
 if (isAdmin) {
 
@@ -663,232 +626,80 @@ if (isAdmin) {
 
     $("admin").classList.remove("hidden");
 
-}
-
-
-// ADMIN LOGIN
-
-let loggedIn = false;
-
-$("loginForm").addEventListener("submit", e => {
-
-    e.preventDefault();
-
-    const username = $("username").value;
-
-    const password = $("password").value;
-
-    if (
-        username === "Manmeet" &&
-        password === "Manmeet@804"
-    ) {
-
-        loggedIn = true;
-
-        $("loginBox").classList.add("hidden");
-
-        $("dashboard").classList.remove("hidden");
-
-        loadVisitors();
-
-    } else {
-
-        $("error").textContent =
-            "Incorrect username or password.";
-
-    }
-
-});
-
-
-// LOAD VISITOR RECORDS
-
-function loadVisitors() {
-
-    if (!loggedIn) return;
-
-    const records = getVisitors();
-
-    $("total").textContent = records.length;
-
-    $("visitorTable").replaceChildren();
-
-    records.slice().reverse().forEach((item, i) => {
-
-        const row = $("visitorTable").insertRow();
-
-        [
-            i + 1,
-            item.name,
-            item.date,
-            item.time
-
-        ].forEach(value => {
-
-            row.insertCell().textContent = value;
-
-        });
-
-    });
+    $("adminLink").classList.add("hidden");
 
 }
 
 
-// DELETE RECORDS
+// PREMIUM FIREWORKS
 
-function deleteRecords() {
-
-    if (!loggedIn) return;
-
-    if (confirm("Delete all local visitor records?")) {
-
-        localStorage.removeItem(storageKey);
-
-        loadVisitors();
-
-    }
-
-}
-
-
-// DOWNLOAD CSV
-
-function downloadCSV() {
-
-    if (!loggedIn) return;
-
-    function escapeCSV(value) {
-
-        let text = String(value);
-
-        if (/^[=+\-@\t\r\n]/.test(text.trimStart())) {
-
-            text = "'" + text;
-
-        }
-
-        return '"' + text.replace(/"/g, '""') + '"';
-
-    }
-
-    const rows = getVisitors().map(item => [
-
-        item.name,
-        item.date,
-        item.time
-
-    ].map(escapeCSV).join(","));
-
-    const csv = "Name,Date,Time\n" + rows.join("\n");
-
-    const blob = new Blob(
-        [csv],
-        {type: "text/csv;charset=utf-8;"}
-    );
-
-    const url = URL.createObjectURL(blob);
-
-    const link = document.createElement("a");
-
-    link.href = url;
-
-    link.download = "New-Year-2027-Visitors.csv";
-
-    link.click();
-
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-
-}
-
-
-// FIREWORKS AND GOLDEN STARS
-
-const canvas = $("sky");
+const canvas = $("fireworks");
 
 const ctx = canvas.getContext("2d");
 
-const reducedMotion = window.matchMedia(
+const reducedMotion = matchMedia(
     "(prefers-reduced-motion: reduce)"
 ).matches;
 
 let stars = [];
-
 let particles = [];
-
 let rocket = null;
-
-let width;
-
-let height;
-
+let side = false;
 let lastTime = 0;
-
-let lastSide = false;
-
-
-// RESIZE CANVAS
-
-function resize() {
-
-    width = canvas.width = innerWidth;
-
-    height = canvas.height = innerHeight;
-
-    stars = Array.from({length: 45}, () => ({
-
-        x: Math.random() * width,
-
-        y: Math.random() * height,
-
-        size: Math.random() * 1.2 + 0.3,
-
-        phase: Math.random() * Math.PI * 2
-
-    }));
-
-}
-
-resize();
-
-window.addEventListener("resize", resize);
-
-
-// PREMIUM FIREWORK COLORS
 
 const colors = [
 
     "#FFD700",
-
     "#FFF0C4",
-
     "#FFFFFF",
-
     "#A9D7FF",
-
     "#E8C77A"
 
 ];
 
 
-// LAUNCH FIREWORK
+function resize() {
 
-function launchFirework() {
+    canvas.width = innerWidth;
 
-    if (reducedMotion || isAdmin) return;
+    canvas.height = innerHeight;
 
-    if (rocket || particles.length > 0) return;
+    stars = Array.from({length: 45}, () => ({
 
-    lastSide = !lastSide;
+        x: Math.random() * canvas.width,
 
-    const side = lastSide ? 0.15 : 0.85;
+        y: Math.random() * canvas.height,
+
+        r: 0.3 + Math.random() * 1.1,
+
+        phase: Math.random() * 6.28
+
+    }));
+
+    if (reducedMotion) animate();
+
+}
+
+
+function launch() {
+
+    if (
+        isAdmin ||
+        reducedMotion ||
+        rocket ||
+        particles.length ||
+        document.hidden
+    ) return;
+
+    side = !side;
 
     rocket = {
 
-        x: width * side,
+        x: canvas.width * (side ? 0.15 : 0.85),
 
-        y: height,
+        y: canvas.height,
 
-        target: height *
+        target: canvas.height *
             (0.12 + Math.random() * 0.25),
 
         color: colors[
@@ -900,47 +711,12 @@ function launchFirework() {
 }
 
 
-// FIREWORK EXPLOSION
-
-function explode(x, y, color) {
-
-    for (let i = 0; i < 45; i++) {
-
-        const angle = i * Math.PI * 2 / 45;
-
-        const speed = 1 + Math.random() * 2.5;
-
-        particles.push({
-
-            x: x,
-
-            y: y,
-
-            vx: Math.cos(angle) * speed,
-
-            vy: Math.sin(angle) * speed,
-
-            life: 1,
-
-            color: color
-
-        });
-
-    }
-
-}
-
-
-// CELEBRATE AGAIN
-
 function celebrateAgain() {
 
-    launchFirework();
+    launch();
 
 }
 
-
-// SMOOTH ANIMATION LOOP
 
 function animate(time = 0) {
 
@@ -950,12 +726,12 @@ function animate(time = 0) {
 
     lastTime = time;
 
-    ctx.clearRect(0, 0, width, height);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
 
 
-    // GOLDEN TWINKLING STARS
+    // GOLDEN STARS
 
-    stars.forEach(star => {
+    for (const star of stars) {
 
         ctx.globalAlpha = reducedMotion
             ? 0.45
@@ -969,14 +745,14 @@ function animate(time = 0) {
         ctx.arc(
             star.x,
             star.y,
-            star.size,
+            star.r,
             0,
             Math.PI * 2
         );
 
         ctx.fill();
 
-    });
+    }
 
 
     // RISING ROCKET
@@ -999,13 +775,32 @@ function animate(time = 0) {
 
         ctx.stroke();
 
+
         if (rocket.y <= rocket.target) {
 
-            explode(
-                rocket.x,
-                rocket.y,
-                rocket.color
-            );
+            for (let i = 0; i < 45; i++) {
+
+                const angle = i * Math.PI * 2 / 45;
+
+                const speed = 1 + Math.random() * 2.5;
+
+                particles.push({
+
+                    x: rocket.x,
+
+                    y: rocket.y,
+
+                    vx: Math.cos(angle) * speed,
+
+                    vy: Math.sin(angle) * speed,
+
+                    life: 1,
+
+                    color: rocket.color
+
+                });
+
+            }
 
             rocket = null;
 
@@ -1014,13 +809,12 @@ function animate(time = 0) {
     }
 
 
-    // SMOOTH FIREWORK PARTICLES
+    // FIREWORK EXPLOSION
 
     particles = particles.filter(p => {
 
-        const oldX = p.x;
-
-        const oldY = p.y;
+        const x = p.x;
+        const y = p.y;
 
         p.x += p.vx * dt;
 
@@ -1050,7 +844,7 @@ function animate(time = 0) {
 
         ctx.beginPath();
 
-        ctx.moveTo(oldX, oldY);
+        ctx.moveTo(x, y);
 
         ctx.lineTo(p.x, p.y);
 
@@ -1070,7 +864,7 @@ function animate(time = 0) {
 
     ctx.shadowBlur = 0;
 
-    if (!reducedMotion) {
+    if (!reducedMotion && !isAdmin) {
 
         requestAnimationFrame(animate);
 
@@ -1079,15 +873,20 @@ function animate(time = 0) {
 }
 
 
-// START FIREWORKS EVERY 2.5 SECONDS
+resize();
 
-animate();
+window.addEventListener("resize", resize);
 
-if (!reducedMotion && !isAdmin) {
 
-    launchFirework();
+// FIREWORKS EVERY 2.5 SECONDS
 
-    setInterval(launchFirework, 2500);
+if (!isAdmin && !reducedMotion) {
+
+    animate();
+
+    launch();
+
+    setInterval(launch, 2500);
 
 }
 
